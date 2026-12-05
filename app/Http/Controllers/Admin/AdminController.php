@@ -30,7 +30,8 @@ class AdminController extends Controller
         ]);
 
         DB::table('transaksi')->where('id', $id)->update([
-            'status' => $validated['status'],
+            'status'     => $validated['status'],
+            'notif_user' => true,
         ]);
 
         return redirect()->route('admin.dashboard')->with('success', 'Status pesanan berhasil diperbarui!');

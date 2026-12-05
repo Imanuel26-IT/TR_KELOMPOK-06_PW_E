@@ -118,5 +118,25 @@ class TokoParfumTest extends TestCase
             ->assertRedirect('/admin');
 
         $this->assertEquals('diproses', DB::table('transaksi')->where('id', $trxId)->value('status'));
+        $this->assertEquals(1, (int) DB::table('transaksi')->where('id', $trxId)->value('notif_user'));
+
+        $this->withSession(['member_id' => 1, 'member_nama' => 'Budi'])
+            ->get('/')
+            ->assertStatus(200)
+            ->assertSee('Ada pembaruan status pesanan');
+
+        $this->withSession(['member_id' => 1, 'member_nama' => 'Budi'])
+            ->get('/member/profil')
+            ->assertStatus(200)
+            ->assertSee('Pesanan Saya')
+            ->assertSee('Paket Sedang Diantar')
+            ->assertSee('Baru diperbarui');
+
+        $this->assertEquals(0, (int) DB::table('transaksi')->where('id', $trxId)->value('notif_user'));
+
+        $this->withSession(['member_id' => 1, 'member_nama' => 'Budi'])
+            ->get('/')
+            ->assertStatus(200)
+            ->assertDontSee('Ada pembaruan status pesanan');
     }
 }

@@ -14,25 +14,26 @@
 </head>
 <body>
     <main class="container my-5">
-        <div class="row justify-content-center">
-            <div class="col-md-7 col-lg-6">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h1 class="h4 fw-bold mb-0">PROFIL SAYA</h1>
-                    <a href="{{ route('home') }}" class="text-secondary">Kembali ke toko</a>
-                </div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h4 fw-bold mb-0">PROFIL SAYA</h1>
+            <a href="{{ route('home') }}" class="text-secondary">Kembali ke toko</a>
+        </div>
 
-                @if(session('success'))
-                    <div class="alert alert-success">{{ session('success') }}</div>
-                @endif
-                @if($errors->any())
-                    <div class="alert alert-danger">
-                        <ul class="mb-0">
-                            @foreach($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
+        @if(session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
+        @if($errors->any())
+            <div class="alert alert-danger">
+                <ul class="mb-0">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <div class="row g-4">
+            <div class="col-lg-5">
 
                 <section class="card border-0 shadow-sm mb-4">
                     <div class="card-body p-4">
@@ -81,6 +82,54 @@
                             </div>
                             <button type="submit" class="btn btn-outline-dark w-100 py-2 fw-semibold">GANTI PASSWORD</button>
                         </form>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-lg-7">
+                <section class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h2 class="h6 fw-bold mb-3">Pesanan Saya</h2>
+
+                        @forelse($pesanan as $trx)
+                            @php
+                                [$statusText, $badgeClass] = match($trx->status) {
+                                    'diproses' => ['Paket Sedang Diantar', 'bg-info text-dark'],
+                                    'selesai'  => ['Paket Sudah Sampai', 'bg-success'],
+                                    'batal'    => ['Pesanan Dibatalkan', 'bg-danger'],
+                                    default    => ['Menunggu Konfirmasi', 'bg-warning text-dark'],
+                                };
+                                $items = $detailPesanan->get($trx->id, collect());
+                            @endphp
+                            <div class="border p-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+                                    <div>
+                                        <strong>{{ $trx->kode_pesanan ?? '#00'.$trx->id }}</strong>
+                                        @if(!empty($trx->notif_user))
+                                            <span class="badge bg-danger ms-1">Baru diperbarui</span>
+                                        @endif
+                                        <div class="text-muted small">
+                                            {{ $trx->tanggal ? \Carbon\Carbon::parse($trx->tanggal)->format('d M Y, H:i') : '-' }} • {{ $trx->metode_pembayaran }}
+                                        </div>
+                                    </div>
+                                    <span class="badge {{ $badgeClass }}">{{ $statusText }}</span>
+                                </div>
+
+                                @if($items->isNotEmpty())
+                                    <ul class="list-unstyled small text-muted mb-2">
+                                        @foreach($items as $item)
+                                            <li>• {{ $item->nama_parfum }} ({{ $item->qty }}x) — Rp {{ number_format($item->subtotal, 0, ',', '.') }}</li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+
+                                <div class="small fw-semibold">
+                                    Total: Rp {{ number_format($trx->total_bayar, 0, ',', '.') }}
+                                </div>
+                            </div>
+                        @empty
+                            <p class="text-muted small mb-0">Belum ada pesanan. Yuk mulai belanja parfum favoritmu!</p>
+                        @endforelse
                     </div>
                 </section>
             </div>

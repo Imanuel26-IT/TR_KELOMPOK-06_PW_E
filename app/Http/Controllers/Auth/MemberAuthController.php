@@ -89,11 +89,29 @@ class MemberAuthController extends Controller
 
     public function showProfile(): View
     {
-        $member = DB::table('members')->where('id', session('member_id'))->first();
+        $memberId = (int) session('member_id');
+        $member = DB::table('members')->where('id', $memberId)->first();
 
         abort_unless($member, 404);
 
-        return view('auth.member-profile', compact('member'));
+        $pesanan = DB::table('transaksi')
+            ->where('member_id', $memberId)
+            ->orderBy('id', 'desc')
+            ->get();
+
+        $detailPesanan = $pesanan->isNotEmpty()
+            ? DB::table('detail_transaksi')
+                ->whereIn('transaksi_id', $pesanan->pluck('id'))
+                ->get()
+                ->groupBy('transaksi_id')
+            : collect();
+
+        DB::table('transaksi')
+            ->where('member_id', $memberId)
+            ->where('notif_user', true)
+            ->update(['notif_user' => false]);
+
+        return view('auth.member-profile', compact('member', 'pesanan', 'detailPesanan'));
     }
 
     public function updateProfile(Request $request): RedirectResponse

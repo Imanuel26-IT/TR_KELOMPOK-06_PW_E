@@ -9,7 +9,12 @@
             <span class="text-secondary mx-3 d-none d-sm-inline">|</span>
             <a href="{{ route('keranjang.index') }}" class="nav-link-custom">Cart ({{ $jumlah_keranjang ?? 0 }})</a>
             @if(session('member_id'))
-                <a href="{{ route('member.profil') }}" class="nav-link-custom">{{ session('member_nama') }}</a>
+                <a href="{{ route('member.profil') }}" class="nav-link-custom position-relative d-inline-block">
+                    {{ session('member_nama') }}
+                    @if(!empty($adaNotifPesanan))
+                        <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger rounded-circle" title="Ada pembaruan status pesanan"></span>
+                    @endif
+                </a>
                 <form action="{{ route('member.logout') }}" method="POST" class="d-inline">
                     @csrf
                     <button type="submit" class="nav-link-custom btn btn-link p-0 border-0">Logout</button>
