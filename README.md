@@ -137,7 +137,6 @@ TR_KELOMPOK_06_PW_E/
 | Username | `admintp`    |
 | Password | `HMNS Alpha` |
 
-> ⚠️ **Ganti password admin** sebelum deploy ke production!
 
 ---
 
