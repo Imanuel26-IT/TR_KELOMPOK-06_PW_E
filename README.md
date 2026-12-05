@@ -10,8 +10,8 @@
 
 | No | Nama | NIM |
 |----|------|-----|
-| 1  | Imanuel Valen Linggi | _(NIM)_ |
-| 2  | _(Nama Teman)_ | _(NIM)_ |
+| 1  | Imanuel Valen Linggi | 672025002 |
+| 2  | Felix Darmasaputra Aji | 672025016 |
 
 ---
 
@@ -100,31 +100,31 @@ TR_KELOMPOK_06_PW_E/
 ├── app/
 │   └── Http/
 │       ├── Controllers/
-│       │   ├── ProductController.php      # Halaman publik
-│       │   ├── CartController.php         # Keranjang belanja
-│       │   ├── CheckoutController.php     # Checkout & struk
+│       │   ├── ProductController.php      
+│       │   ├── CartController.php         
+│       │   ├── CheckoutController.php     
 │       │   ├── Admin/
-│       │   │   ├── AdminController.php    # Dashboard admin
-│       │   │   └── ProductAdminController.php  # CRUD produk
+│       │   │   ├── AdminController.php    
+│       │   │   └── ProductAdminController.php 
 │       │   └── Auth/
-│       │       └── AdminAuthController.php     # Login admin
+│       │       └── AdminAuthController.php     
 │       └── Middleware/
-│           └── AdminAuthMiddleware.php    # Proteksi halaman admin
+│           └── AdminAuthMiddleware.php    
 ├── database/
-│   ├── migrations/                        # Schema tabel Laravel
-│   └── db_toko_parfum.sql                 # SQL legacy/referensi
+│   ├── migrations/                        
+│   └── db_toko_parfum.sql                 
 ├── public/
-│   ├── assets/                            # CSS, JS, gambar statis
-│   └── uploads/                           # Gambar produk
+│   ├── assets/                            
+│   └── uploads/                           
 ├── resources/
 │   ├── views/
-│   │   ├── admin/                         # View panel admin (Blade)
-│   │   ├── pages/                         # View halaman toko & info (Blade)
-│   │   ├── partials/                      # Navbar & footer (Blade)
-│   │   └── index.blade.php                # Halaman utama
-│   └── legacy/                            # File PHP asli (referensi)
+│   │   ├── admin/                         
+│   │   ├── pages/                         
+│   │   ├── partials/                      
+│   │   └── index.blade.php               
+│   └── legacy/                            
 └── routes/
-    └── web.php                            # Semua route aplikasi
+    └── web.php                            
 ```
 
 ---
