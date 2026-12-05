@@ -48,6 +48,6 @@ class AdminAuthController extends Controller
     public function logout()
     {
         session()->forget(['admin_logged_in', 'admin_username', 'admin_nama']);
-        return redirect()->route('admin.login');
+        return redirect()->route('admin.login')->with('success', 'Anda berhasil logout.');
     }
 }

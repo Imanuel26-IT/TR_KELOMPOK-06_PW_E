@@ -15,7 +15,7 @@
                         <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger rounded-circle" title="Ada pembaruan status pesanan"></span>
                     @endif
                 </a>
-                <form action="{{ route('member.logout') }}" method="POST" class="d-inline">
+                <form action="{{ route('member.logout') }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin logout?');">
                     @csrf
                     <button type="submit" class="nav-link-custom btn btn-link p-0 border-0">Logout</button>
                 </form>

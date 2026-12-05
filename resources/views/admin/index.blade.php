@@ -13,7 +13,7 @@
             <div class="d-flex align-items-center text-white">
                 <span class="me-3 small">Halo, <strong>{{ session('admin_nama', 'Admin') }}</strong></span>
                 <a href="{{ route('home') }}" target="_blank" class="btn btn-sm btn-outline-light me-2">Lihat Toko</a>
-                <form action="{{ route('admin.logout') }}" method="POST" class="d-inline">
+                <form action="{{ route('admin.logout') }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin logout dari panel admin?');">
                     @csrf
                     <button type="submit" class="btn btn-sm btn-danger">Logout</button>
                 </form>
