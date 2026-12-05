@@ -10,7 +10,7 @@
 
 | No | Nama | NIM |
 |----|------|-----|
-| 1  | Imanuel Valen Linggi | 672025002 |
+| 1  | Imanuel Valen Linggi Allo | 672025002 |
 | 2  | Felix Darmasaputra Aji | 672025016 |
 
 ---
