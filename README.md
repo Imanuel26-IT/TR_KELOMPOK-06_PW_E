@@ -129,13 +129,21 @@ TR_KELOMPOK_06_PW_E/
 
 ---
 
-## 🔐 Login Admin
+## 🔐 Akun Demo (Admin & Member)
 
-| Field    | Value        |
-|----------|--------------|
+### Admin
+| Field    | Value          |
+|----------|----------------|
 | URL      | `/admin/login` |
-| Username | `admintp`    |
-| Password | `HMNS Alpha` |
+| Username | `admintp`      |
+| Password | `HMNS Alpha`   |
+
+### User / Member
+| Field    | Value                       |
+|----------|-----------------------------|
+| URL      | `/member/login`             |
+| Email    | `member@tomorrowparfum.com` |
+| Password | `member123`                 |
 
 
 ---
