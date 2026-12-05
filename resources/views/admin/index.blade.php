@@ -36,7 +36,7 @@
                 </div>
 
                 <div class="table-responsive">
-                    <table class="table table-bordered table-hover align-middle">
+                    <table id="tabel-produk" class="table table-bordered table-hover align-middle">
                         <thead class="table-dark">
                             <tr>
                                 <th width="50">ID</th>
@@ -88,6 +88,81 @@
                 </div>
             </div>
         </div>
+
+        <div class="card shadow-sm border-0 mb-5">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Daftar Transaksi Masuk (Pesanan User)</h5>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Kode</th>
+                                <th>Tanggal</th>
+                                <th>Pelanggan</th>
+                                <th>Produk Dibeli</th>
+                                <th>Total & Pembayaran</th>
+                                <th>Status</th>
+                                <th width="200">Ubah Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($transaksi ?? [] as $trx)
+                            @php
+                                $badgeClass = match($trx->status) {
+                                    'diproses' => 'bg-info text-dark',
+                                    'selesai'  => 'bg-success',
+                                    'batal'    => 'bg-danger',
+                                    default    => 'bg-warning text-dark',
+                                };
+                                $items = ($detailTransaksi ?? collect())->get($trx->id, collect());
+                            @endphp
+                            <tr>
+                                <td class="fw-bold">{{ $trx->kode_pesanan ?? '#00'.$trx->id }}</td>
+                                <td class="small">{{ $trx->tanggal ? \Carbon\Carbon::parse($trx->tanggal)->format('d M Y, H:i') : '-' }}</td>
+                                <td class="small">
+                                    <strong>{{ $trx->nama_pelanggan }}</strong><br>
+                                    {{ $trx->no_telepon }}<br>
+                                    <span class="text-muted">{{ $trx->alamat_pengiriman }}</span>
+                                </td>
+                                <td class="small">
+                                    @forelse($items as $item)
+                                        <div>• {{ $item->nama_parfum }} ({{ $item->qty }}x)</div>
+                                    @empty
+                                        <span class="text-muted">-</span>
+                                    @endforelse
+                                </td>
+                                <td class="small">
+                                    <strong>Rp {{ number_format($trx->total_bayar, 0, ',', '.') }}</strong><br>
+                                    <span class="text-muted">{{ $trx->metode_pembayaran }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge {{ $badgeClass }}">{{ ucfirst($trx->status) }}</span>
+                                </td>
+                                <td>
+                                    <form action="{{ route('admin.transaksi.status', $trx->id) }}" method="POST" class="d-flex gap-1">
+                                        @csrf
+                                        @method('PUT')
+                                        <select name="status" class="form-select form-select-sm">
+                                            <option value="pending" {{ $trx->status === 'pending' ? 'selected' : '' }}>Pending</option>
+                                            <option value="diproses" {{ $trx->status === 'diproses' ? 'selected' : '' }}>Diproses</option>
+                                            <option value="selesai" {{ $trx->status === 'selesai' ? 'selected' : '' }}>Selesai</option>
+                                            <option value="batal" {{ $trx->status === 'batal' ? 'selected' : '' }}>Batal</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-primary">Simpan</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="7" class="text-center text-muted py-4">Belum ada transaksi masuk.</td>
+                            </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -100,7 +175,7 @@
 
         headerContainer.insertBefore(searchBox, headerContainer.lastElementChild);
 
-        const barisTabel = document.querySelectorAll('tbody tr');
+        const barisTabel = document.querySelectorAll('#tabel-produk tbody tr');
         searchBox.addEventListener('keyup', function(e) {
             const kataKunci = e.target.value.toLowerCase();
 

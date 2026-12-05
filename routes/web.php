@@ -64,6 +64,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::middleware('admin.auth')->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('dashboard');
+        Route::put('/transaksi/{id}/status', [AdminController::class, 'updateStatusTransaksi'])->name('transaksi.status');
         Route::resource('produk', ProductAdminController::class)->except(['show']);
     });
 });

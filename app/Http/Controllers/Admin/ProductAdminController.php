@@ -10,8 +10,7 @@ class ProductAdminController extends Controller
 {
     public function index()
     {
-        $produk = DB::table('produk')->orderBy('id', 'desc')->get();
-        return view('admin.index', compact('produk'));
+        return redirect()->route('admin.dashboard');
     }
 
     public function create()

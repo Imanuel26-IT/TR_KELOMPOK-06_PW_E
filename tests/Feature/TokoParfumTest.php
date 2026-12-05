@@ -93,4 +93,30 @@ class TokoParfumTest extends TestCase
         $this->get('/admin/produk/create')->assertStatus(200);
         $this->get('/admin/produk/1/edit')->assertStatus(200)->assertSee('God Of Love');
     }
+
+    public function test_admin_can_view_and_update_transaction_status(): void
+    {
+        $trxId = DB::table('transaksi')->insertGetId([
+            'kode_pesanan'      => 'TP-TEST1',
+            'nama_pelanggan'    => 'Budi',
+            'no_telepon'        => '08123456789',
+            'alamat_pengiriman' => 'Salatiga',
+            'total_bayar'       => 185000,
+            'metode_pembayaran' => 'GoPay',
+            'status'            => 'pending',
+            'member_id'         => 1,
+        ]);
+
+        $this->withSession(['admin_logged_in' => true, 'admin_nama' => 'Admin Toko Parfum'])
+            ->get('/admin')
+            ->assertStatus(200)
+            ->assertSee('TP-TEST1')
+            ->assertSee('Budi');
+
+        $this->withSession(['admin_logged_in' => true])
+            ->put("/admin/transaksi/{$trxId}/status", ['status' => 'diproses'])
+            ->assertRedirect('/admin');
+
+        $this->assertEquals('diproses', DB::table('transaksi')->where('id', $trxId)->value('status'));
+    }
 }
